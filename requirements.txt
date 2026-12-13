@@ -1,0 +1,13 @@
+pandas
+scikit-learn
+mlflow==2.22.0
+sqlalchemy>=2.0,<2.1
+joblib
+fastapi
+uvicorn[standard]
+prometheus-client
+prometheus-fastapi-instrumentator
+streamlit
+requests
+pytest
+httpx

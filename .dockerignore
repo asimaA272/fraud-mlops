@@ -1,0 +1,12 @@
+.venv
+venv
+data
+mlruns
+mlflow.db
+.git
+terraform
+jenkins
+mlflow-server
+k8s
+tests
+__pycache__

@@ -1,0 +1,44 @@
+# Deployment khud ek ReplicaSet banata hai (kubectl get rs -n fraud) jo 3 pods zinda rakhta hai.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fraud-api
+  namespace: fraud
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: fraud-api}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 1, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: fraud-api}
+    spec:
+      containers:
+      - name: api
+        image: IMAGE_PLACEHOLDER      # Jenkins isay har build par replace karta hai
+        ports: [{containerPort: 8000}]
+        readinessProbe:
+          httpGet: {path: /health, port: 8000}
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: {path: /health, port: 8000}
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        resources:
+          requests: {cpu: 100m, memory: 256Mi}
+          limits: {cpu: 500m, memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fraud-svc
+  namespace: fraud
+  labels: {app: fraud-api}
+spec:
+  type: NodePort
+  selector: {app: fraud-api}
+  ports:
+  - {name: http, port: 8000, targetPort: 8000}
