@@ -15,3 +15,8 @@ api.log
 gui.log
 pf.log
 audit-report.txt
+k8s/deployment.rendered.yaml
+api.log
+gui.log
+pf.log
+audit-report.txt
