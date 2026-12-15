@@ -1,4 +1,5 @@
-FROM python:3.11-slim
+ARG PY_VERSION=3.12
+FROM python:${PY_VERSION}-slim
 WORKDIR /app
 # Slow/unstable internet ke liye:
 #  - naya pip (--resume-retries: tootne par download wahin se resume hota hai)
